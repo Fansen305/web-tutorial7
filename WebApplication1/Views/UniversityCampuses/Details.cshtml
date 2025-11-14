@@ -1,0 +1,54 @@
+@model WebApplication1.Models.UniversityCampus
+
+@{
+    ViewBag.Title = "Campus Details";
+}
+
+<h2>Campus Details</h2>
+
+<div>
+    <h4>UniversityCampus</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+    </dl>
+</div>
+
+<hr />
+
+<h4>Students in this Campus</h4>
+
+@if (Model.Students != null && Model.Students.Any())
+{
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Address</th>
+        <th></th>
+    </tr>
+    @foreach (var s in Model.Students)
+        {
+    <tr>
+        <td>@s.Name</td>
+        <td>@s.Address</td>
+        <td>
+            @Html.ActionLink("View Student", "Details", "Students", new { id = s.ID }, null)
+        </td>
+    </tr>
+        }
+</table>
+}
+else
+{
+<p>There are no students in this campus yet.</p>
+}
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

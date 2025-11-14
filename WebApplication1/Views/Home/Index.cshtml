@@ -1,0 +1,74 @@
+﻿@model WebApplication1.Models.HomeIndexViewModel
+
+@{
+    ViewBag.Title = "Home";
+}
+
+<h2>University Overview</h2>
+
+<p>
+    @Html.ActionLink("Manage Campuses", "Index", "UniversityCampuses") |
+    @Html.ActionLink("Manage Students", "Index", "Students")
+</p>
+
+<hr />
+
+<h3>Campuses</h3>
+
+@if (Model.Campuses != null && Model.Campuses.Any())
+{
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Student Count</th>
+        <th></th>
+    </tr>
+    @foreach (var campus in Model.Campuses)
+        {
+    <tr>
+        <td>@campus.Name</td>
+        <td>@(campus.Students == null ? 0 : campus.Students.Count)</td>
+        <td>
+            @Html.ActionLink("Details", "Details", "UniversityCampuses", new { id = campus.ID }, null) |
+            @Html.ActionLink("Edit", "Edit", "UniversityCampuses", new { id = campus.ID }, null)
+        </td>
+    </tr>
+        }
+</table>
+}
+else
+{
+<p>No campuses yet. @Html.ActionLink("Create one now", "Create", "UniversityCampuses").</p>
+}
+
+<hr />
+
+<h3>Students</h3>
+
+@if (Model.Students != null && Model.Students.Any())
+{
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Campus</th>
+        <th></th>
+    </tr>
+    @foreach (var student in Model.Students)
+        {
+    <tr>
+        <td>@student.Name</td>
+        <td>@student.Address</td>
+        <td>@(student.Campus != null ? student.Campus.Name : "")</td>
+        <td>
+            @Html.ActionLink("Details", "Details", "Students", new { id = student.ID }, null) |
+            @Html.ActionLink("Edit", "Edit", "Students", new { id = student.ID }, null)
+        </td>
+    </tr>
+        }
+</table>
+}
+else
+{
+<p>No students yet. @Html.ActionLink("Create one now", "Create", "Students").</p>
+}
